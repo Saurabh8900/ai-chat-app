@@ -1,0 +1,265 @@
+.chat-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.chat-header {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 24px;
+}
+
+.chat-header h1 {
+  font-size: 18px;
+  letter-spacing: -0.3px;
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.error-pill,
+.error-text {
+  color: #ffb4a2;
+  font-size: 13px;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 24px max(24px, 8vw);
+  scroll-behavior: smooth;
+}
+
+.message {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 32px minmax(0, 1fr);
+}
+
+.message-icon {
+  align-items: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  height: 32px;
+  justify-content: center;
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.from-user .message-icon {
+  background: rgba(255, 138, 101, 0.1);
+  border-color: rgba(255, 138, 101, 0.3);
+  color: #ff8a65;
+}
+
+.message-body {
+  min-width: 0;
+}
+
+.role-label {
+  align-items: center;
+  color: var(--text-secondary);
+  display: flex;
+  font-size: 11px;
+  font-weight: 800;
+  gap: 6px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.check-icon {
+  color: var(--accent);
+}
+
+.message-text {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 14px;
+  max-height: none;
+  overflow: visible;
+}
+
+.message-text strong {
+  font-weight: 700;
+}
+
+.message-text code {
+  background: rgba(110, 231, 183, 0.1);
+  border-radius: 4px;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 13px;
+  padding: 1px 5px;
+}
+
+.message-text pre {
+  background: #0a0a09;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 13px;
+  margin: 8px 0;
+  overflow-x: auto;
+  padding: 14px 16px;
+}
+
+.message-text pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.empty-chat {
+  align-content: center;
+  color: var(--text-primary);
+  display: grid;
+  justify-items: center;
+  padding: 40px 28px;
+  text-align: center;
+}
+
+.empty-chat svg {
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.empty-chat h2 {
+  font-size: 22px;
+  letter-spacing: -0.3px;
+  margin: 12px 0 6px;
+  font-weight: 700;
+}
+
+.empty-chat p {
+  color: var(--text-secondary);
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.thinking {
+  align-items: center;
+  color: var(--accent);
+  display: flex;
+  font-weight: 600;
+  font-size: 13px;
+  gap: 8px;
+  padding: 4px 0 4px 44px;
+}
+
+.thinking svg {
+  animation: spin 1s linear infinite;
+}
+
+.composer {
+  border-top: 1px solid var(--border);
+  padding: 12px 24px 16px;
+}
+
+.compose-row {
+  align-items: end;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: auto 1fr auto auto;
+  padding: 8px;
+  transition: border-color 0.15s ease;
+}
+
+.compose-row:focus-within {
+  border-color: var(--accent);
+}
+
+.attach input {
+  display: none;
+}
+
+textarea {
+  background: transparent;
+  border: 0;
+  color: var(--text-primary);
+  max-height: 180px;
+  outline: 0;
+  resize: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.send-btn {
+  align-items: center;
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  color: #0a1a14;
+  display: flex;
+  height: 38px;
+  justify-content: center;
+  width: 42px;
+  transition: all 0.15s ease;
+}
+
+.send-btn:hover:not(:disabled) {
+  background: var(--accent-dim);
+}
+
+.file-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.file-chip {
+  align-items: center;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: inline-flex;
+  gap: 8px;
+  max-width: 200px;
+  overflow: hidden;
+  padding: 6px 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.file-chip button {
+  background: transparent;
+  border: 0;
+  color: var(--text-secondary);
+  display: flex;
+  flex-shrink: 0;
+}
+
+.file-chip button:hover {
+  color: var(--danger);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
